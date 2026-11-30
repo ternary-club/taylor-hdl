@@ -23,6 +23,8 @@ jobs:
           ref: v1
           path: terryc
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build TAYLOR and TERRYC
         run: |
           cmake -S taylor -B taylor/build -DCMAKE_BUILD_TYPE=Release && cmake --build taylor/build
@@ -61,6 +63,8 @@ jobs:
           ref: v1
           path: terryc
       - uses: YosysHQ/setup-oss-cad-suite@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build TERRYC
         run: |
           cmake -S terryc -B terryc/build -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_TAYLOR=$PWD/taylor
