@@ -121,11 +121,12 @@ never be committed. Update `spice/README.md` whenever the results change.
 
 ## Branching and releases
 
-All work happens on the `v1` branch. `main` holds only the initial commit, and nothing merges into
-`main` until every Ternary Club repository's v1 work is done; they merge together as the v1 release.
-CI (`.github/workflows/ci.yml`) runs on `v1`: lint, conformance, differential, negative control, SoC
-simulation, synthesis and the SPICE study. It checks out `ternary-club/taylor` and
-`ternary-club/terryc` at their `v1` heads.
+`main` is the released line. Changes land through a branch and a pull request, and CI runs on pull
+requests and on `main`. A release is a `vX.Y.Z` tag on `main`. Sibling Ternary Club repositories are
+consumed at their release tags (currently `v1.0.0`).
+CI (`.github/workflows/ci.yml`) runs lint, conformance, differential, negative control, SoC simulation,
+synthesis and the SPICE study, against `ternary-club/taylor` and `ternary-club/terryc` at their release
+tags.
 
 ## Repository rules
 
