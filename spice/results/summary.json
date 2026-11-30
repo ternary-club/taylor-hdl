@@ -1,0 +1,290 @@
+{
+  "pti": {
+    "gate": "pti",
+    "kind": "ternary",
+    "transistors": 2,
+    "correct": true,
+    "static_power_avg": 7.364235777097801e-08,
+    "static_power_max": 2.2077900000000002e-07,
+    "delay_max": 4.726351637189284e-12,
+    "delay_avg": 2.105536398159232e-12,
+    "energy_avg": 3.236414880997051e-17,
+    "energy_per_op_1ghz": 1.0600650658094853e-16,
+    "per_bit": {
+      "transistors": 1.261859507142915,
+      "energy": 2.0419504433224672e-17,
+      "static": 4.646315464086426e-08,
+      "energy_per_op_1ghz": 6.688265907408894e-17
+    }
+  },
+  "nti": {
+    "gate": "nti",
+    "kind": "ternary",
+    "transistors": 2,
+    "correct": true,
+    "static_power_avg": 7.364235777099601e-08,
+    "static_power_max": 2.2077900000000002e-07,
+    "delay_max": 4.726213154517905e-12,
+    "delay_avg": 2.5707287788713818e-12,
+    "energy_avg": 3.2770736239878906e-17,
+    "energy_per_op_1ghz": 1.0641309401087492e-16,
+    "per_bit": {
+      "transistors": 1.261859507142915,
+      "energy": 2.067603254018203e-17,
+      "static": 4.6463154640875617e-08,
+      "energy_per_op_1ghz": 6.713918718105765e-17
+    }
+  },
+  "sti": {
+    "gate": "sti",
+    "kind": "ternary",
+    "transistors": 6,
+    "correct": true,
+    "static_power_avg": 1.4432911559999999e-07,
+    "static_power_max": 4.326912e-07,
+    "delay_max": 4.3446729686239125e-12,
+    "delay_avg": 1.9992438316099563e-12,
+    "energy_avg": 3.81028527854108e-17,
+    "energy_per_op_1ghz": 1.824319683854108e-16,
+    "per_bit": {
+      "transistors": 3.7855785214287447,
+      "energy": 2.4040223518268758e-17,
+      "static": 9.10615333386944e-08,
+      "energy_per_op_1ghz": 1.1510175685696315e-16
+    }
+  },
+  "tnand": {
+    "gate": "tnand",
+    "kind": "ternary",
+    "transistors": 10,
+    "correct": true,
+    "static_power_avg": 1.5485614098e-07,
+    "static_power_max": 5.365656e-07,
+    "delay_max": 5.5554814270431584e-12,
+    "delay_avg": 2.533374220350242e-12,
+    "energy_avg": 2.287167678687187e-17,
+    "energy_per_op_1ghz": 1.7772781776687187e-16,
+    "per_bit": {
+      "transistors": 6.309297535714575,
+      "energy": 1.4430421398907094e-17,
+      "static": 9.770334686753827e-08,
+      "energy_per_op_1ghz": 1.1213376826644537e-16
+    }
+  },
+  "tnor": {
+    "gate": "tnor",
+    "kind": "ternary",
+    "transistors": 10,
+    "correct": true,
+    "static_power_avg": 1.5485614098e-07,
+    "static_power_max": 5.365656e-07,
+    "delay_max": 5.549145606315596e-12,
+    "delay_avg": 2.3848618702828756e-12,
+    "energy_avg": 2.3285965050199405e-17,
+    "energy_per_op_1ghz": 1.781421060301994e-16,
+    "per_bit": {
+      "transistors": 6.309297535714575,
+      "energy": 1.4691808190795883e-17,
+      "static": 9.770334686753827e-08,
+      "energy_per_op_1ghz": 1.1239515505833417e-16
+    }
+  },
+  "tmin": {
+    "gate": "tmin",
+    "kind": "ternary",
+    "transistors": 16,
+    "correct": true,
+    "static_power_avg": 3.164537601e-07,
+    "static_power_max": 1.1243970000000001e-06,
+    "delay_max": 1.0981634288524007e-11,
+    "delay_avg": 5.07170407999802e-12,
+    "energy_avg": 5.360751449383215e-17,
+    "energy_per_op_1ghz": 3.7006127459383214e-16,
+    "per_bit": {
+      "transistors": 10.09487605714332,
+      "energy": 3.3822575909171856e-17,
+      "static": 1.9966009287665413e-07,
+      "energy_per_op_1ghz": 2.33482668785826e-16
+    }
+  },
+  "tmax": {
+    "gate": "tmax",
+    "kind": "ternary",
+    "transistors": 16,
+    "correct": true,
+    "static_power_avg": 3.164537601e-07,
+    "static_power_max": 1.1243970000000001e-06,
+    "delay_max": 1.0910520334540126e-11,
+    "delay_avg": 4.7881738086072856e-12,
+    "energy_avg": 5.3222721780669525e-17,
+    "energy_per_op_1ghz": 3.696764818806695e-16,
+    "per_bit": {
+      "transistors": 10.09487605714332,
+      "energy": 3.3579798737480063e-17,
+      "static": 1.9966009287665413e-07,
+      "energy_per_op_1ghz": 2.332398916141342e-16
+    }
+  },
+  "thalf": {
+    "gate": "thalf",
+    "kind": "ternary",
+    "transistors": 84,
+    "correct": true,
+    "static_power_avg": 1.2573892510250198e-06,
+    "static_power_max": 2.6149500000000625e-06,
+    "delay_max": 1.460905872474285e-11,
+    "delay_avg": 8.26330380997953e-12,
+    "energy_avg": 4.959737963831649e-16,
+    "energy_per_op_1ghz": 1.7533630474081849e-15,
+    "per_bit": {
+      "transistors": 52.99809930000243,
+      "energy": 3.1292462512993044e-16,
+      "static": 7.933242902926152e-07,
+      "energy_per_op_1ghz": 1.1062489154225458e-15
+    }
+  },
+  "binv_n13": {
+    "gate": "binv",
+    "kind": "binary",
+    "transistors": 2,
+    "correct": true,
+    "static_power_avg": 8.428725000000001e-13,
+    "static_power_max": 8.428725000000001e-13,
+    "delay_max": 1.983528574504798e-12,
+    "delay_avg": 1.9835285677273866e-12,
+    "energy_avg": 4.159808018108767e-17,
+    "energy_per_op_1ghz": 4.159892305358767e-17,
+    "per_bit": {
+      "transistors": 2.0,
+      "energy": 4.159808018108767e-17,
+      "static": 8.428725000000001e-13,
+      "energy_per_op_1ghz": 4.159892305358767e-17
+    }
+  },
+  "bnand_n13": {
+    "gate": "bnand",
+    "kind": "binary",
+    "transistors": 4,
+    "correct": true,
+    "static_power_avg": 9.48231225e-13,
+    "static_power_max": 1.6857450000000001e-12,
+    "delay_max": 3.1157340210871772e-12,
+    "delay_avg": 2.4184843678049586e-12,
+    "energy_avg": 2.5852395697836378e-17,
+    "energy_per_op_1ghz": 2.585334392906138e-17,
+    "per_bit": {
+      "transistors": 4.0,
+      "energy": 2.5852395697836378e-17,
+      "static": 9.48231225e-13,
+      "energy_per_op_1ghz": 2.585334392906138e-17
+    }
+  },
+  "bnor_n13": {
+    "gate": "bnor",
+    "kind": "binary",
+    "transistors": 4,
+    "correct": true,
+    "static_power_avg": 9.48231225e-13,
+    "static_power_max": 1.6857450000000001e-12,
+    "delay_max": 3.1157340631376274e-12,
+    "delay_avg": 2.385959847857332e-12,
+    "energy_avg": 2.6726705536799872e-17,
+    "energy_per_op_1ghz": 2.6727653768024873e-17,
+    "per_bit": {
+      "transistors": 4.0,
+      "energy": 2.6726705536799872e-17,
+      "static": 9.48231225e-13,
+      "energy_per_op_1ghz": 2.6727653768024873e-17
+    }
+  },
+  "bhalf_n13": {
+    "gate": "bhalf",
+    "kind": "binary",
+    "transistors": 18,
+    "correct": true,
+    "static_power_avg": 5.1625912500000004e-12,
+    "static_power_max": 5.900103e-12,
+    "delay_max": 6.315034571059645e-12,
+    "delay_avg": 4.28380628289821e-12,
+    "energy_avg": 1.8285504259000494e-16,
+    "energy_per_op_1ghz": 1.8286020518125493e-16,
+    "per_bit": {
+      "transistors": 18.0,
+      "energy": 1.8285504259000494e-16,
+      "static": 5.1625912500000004e-12,
+      "energy_per_op_1ghz": 1.8286020518125493e-16
+    }
+  },
+  "binv_n19": {
+    "gate": "binv",
+    "kind": "binary",
+    "transistors": 2,
+    "correct": true,
+    "static_power_avg": 1.4806710000000002e-10,
+    "static_power_max": 1.4806710000000002e-10,
+    "delay_max": 1.3298633647660371e-12,
+    "delay_avg": 1.3298633051105468e-12,
+    "energy_avg": 9.261406121509866e-17,
+    "energy_per_op_1ghz": 9.276212831509865e-17,
+    "per_bit": {
+      "transistors": 2.0,
+      "energy": 9.261406121509866e-17,
+      "static": 1.4806710000000002e-10,
+      "energy_per_op_1ghz": 9.276212831509865e-17
+    }
+  },
+  "bnand_n19": {
+    "gate": "bnand",
+    "kind": "binary",
+    "transistors": 4,
+    "correct": true,
+    "static_power_avg": 1.6657456500000002e-10,
+    "static_power_max": 2.961333e-10,
+    "delay_max": 2.297791147796398e-12,
+    "delay_avg": 1.620939735126085e-12,
+    "energy_avg": 4.625405283508082e-17,
+    "energy_per_op_1ghz": 4.642062740008082e-17,
+    "per_bit": {
+      "transistors": 4.0,
+      "energy": 4.625405283508082e-17,
+      "static": 1.6657456500000002e-10,
+      "energy_per_op_1ghz": 4.642062740008082e-17
+    }
+  },
+  "bnor_n19": {
+    "gate": "bnor",
+    "kind": "binary",
+    "transistors": 4,
+    "correct": true,
+    "static_power_avg": 1.6657456500000002e-10,
+    "static_power_max": 2.961333e-10,
+    "delay_max": 2.2977910907570215e-12,
+    "delay_avg": 1.5547011152245105e-12,
+    "energy_avg": 4.665022869614628e-17,
+    "energy_per_op_1ghz": 4.681680326114628e-17,
+    "per_bit": {
+      "transistors": 4.0,
+      "energy": 4.665022869614628e-17,
+      "static": 1.6657456500000002e-10,
+      "energy_per_op_1ghz": 4.681680326114628e-17
+    }
+  },
+  "bhalf_n19": {
+    "gate": "bhalf",
+    "kind": "binary",
+    "transistors": 18,
+    "correct": true,
+    "static_power_avg": 9.069237e-10,
+    "static_power_max": 1.036503e-09,
+    "delay_max": 4.676729021859484e-12,
+    "delay_avg": 3.0735996658852366e-12,
+    "energy_avg": 2.613434268424524e-16,
+    "energy_per_op_1ghz": 2.6225035054245237e-16,
+    "per_bit": {
+      "transistors": 18.0,
+      "energy": 2.613434268424524e-16,
+      "static": 9.069237e-10,
+      "energy_per_op_1ghz": 2.6225035054245237e-16
+    }
+  }
+}

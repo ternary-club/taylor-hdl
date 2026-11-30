@@ -1,0 +1,25 @@
+Start
+    call 3
+    3e = 3a
+    call 2
+    3a = 3e
+    3b = 0
+    call 1
+    3a = '\n'
+    call 2
+    3a = 3e
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = 3e
+    3b = 2
+    call 1
+    call 9
+    3a = ' '
+    call 2
+    call 9
+    3b = 0
+    call 1
+    3a = 0
+    call 0

@@ -1,0 +1,81 @@
+Start
+    3a = 0
+    3b = 0
+    call 1
+    3a = ' '
+    call 2
+    3a = 0
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = 0
+    3b = 2
+    call 1
+    3a = ' '
+    call 2
+    3a = 3812798742493
+    3b = 0
+    call 1
+    3a = ' '
+    call 2
+    3a = 3812798742493
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = 3812798742493
+    3b = 2
+    call 1
+    3a = ' '
+    call 2
+    3a = -3812798742493
+    3b = 0
+    call 1
+    3a = ' '
+    call 2
+    3a = -3812798742493
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = -3812798742493
+    3b = 2
+    call 1
+    3a = ' '
+    call 2
+    3a = 1
+    3b = 0
+    call 1
+    3a = ' '
+    call 2
+    3a = 1
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = 1
+    3b = 2
+    call 1
+    3a = ' '
+    call 2
+    3a = -1
+    3b = 0
+    call 1
+    3a = ' '
+    call 2
+    3a = -1
+    3b = 1
+    call 1
+    3a = ' '
+    call 2
+    3a = -1
+    3b = 2
+    call 1
+    3a = ' '
+    call 2
+    3a = 0
+    3b = 7
+    call 1
+    3a = 0
+    call 0

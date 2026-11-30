@@ -1,0 +1,10 @@
+tryte message[] = "Hello, ternary world!\n"
+const length = 22
+Start
+    3d = 0
+Next
+    3a = 0
+    1a = message[3d]
+    call 2
+    3d += 1
+    goto 3d <=> length ? < Next : End

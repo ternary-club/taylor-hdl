@@ -1,0 +1,24 @@
+.param vt = 0.025852
+.param i0 = 4.005e-6
+.param ag = 0.49
+.param cg = 6.2e-18
+.param acc_vpi = 0.4307
+.func spl(x) {max(x, 0) + vt * ln(1 + exp(-abs(x) / vt))}
+
+.subckt ncnt d g s n=19 tubes=3
+.param vth = {acc_vpi / (0.0783 * n)}
+.func psi(v) {v - (1 - ag) * spl(v - vth)}
+.func occ(v) {(spl(psi(v) - vth) + spl(psi(v) - 2 * vth)) / vt}
+bch d s i = {tubes * i0} * (occ(v(g, s)) - occ(v(g, d)))
+cgs g s {tubes * cg / 2}
+cgd g d {tubes * cg / 2}
+.ends
+
+.subckt pcnt d g s n=19 tubes=3
+.param vth = {acc_vpi / (0.0783 * n)}
+.func psi(v) {v - (1 - ag) * spl(v - vth)}
+.func occ(v) {(spl(psi(v) - vth) + spl(psi(v) - 2 * vth)) / vt}
+bch s d i = {tubes * i0} * (occ(v(s, g)) - occ(v(d, g)))
+cgs g s {tubes * cg / 2}
+cgd g d {tubes * cg / 2}
+.ends

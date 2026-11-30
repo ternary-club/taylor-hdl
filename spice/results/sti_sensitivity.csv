@@ -1,0 +1,5 @@
+diode_n,middle_tubes,out_for_minus,out_for_zero,out_for_plus,static_power_at_zero,delay_ps_max,switch_energy_aJ_avg,logic_correct
+19,3,0.9000,0.4500,0.0000,1.692e-05,4.05,22.87,True
+13,3,0.9000,0.4500,0.0000,5.754e-06,4.09,33.47,True
+10,3,0.9000,0.4500,0.0000,4.327e-07,4.34,38.10,True
+19,1,0.9000,0.4500,0.0000,8.569e-06,4.14,29.60,True

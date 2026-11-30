@@ -1,0 +1,95 @@
+name: ci
+
+on:
+  push:
+    branches: [v1]
+  pull_request:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: taylor-hdl
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/taylor
+          ref: v1
+          path: taylor
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/terryc
+          ref: v1
+          path: terryc
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: Build TAYLOR and TERRYC
+        run: |
+          cmake -S taylor -B taylor/build -DCMAKE_BUILD_TYPE=Release && cmake --build taylor/build
+          cmake -S terryc -B terryc/build -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_TAYLOR=$PWD/taylor
+          cmake --build terryc/build
+      - name: Lint and check the generated ISA tables
+        working-directory: taylor-hdl
+        run: make lint
+      - name: Conformance corpus on the HDL core
+        working-directory: taylor-hdl
+        run: make conformance
+      - name: Differential check against native TAYLOR
+        working-directory: taylor-hdl
+        run: make differential
+      - name: Negative control
+        working-directory: taylor-hdl
+        run: make negative-control
+      - name: SoC over UART
+        working-directory: taylor-hdl
+        run: make soc-sim
+
+  synthesize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: taylor-hdl
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/taylor
+          ref: v1
+          path: taylor
+      - uses: actions/checkout@v4
+        with:
+          repository: ternary-club/terryc
+          ref: v1
+          path: terryc
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: Build TERRYC
+        run: |
+          cmake -S terryc -B terryc/build -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_TAYLOR=$PWD/taylor
+          cmake --build terryc/build
+      - name: Bitstream for the Tang Nano 20K
+        working-directory: taylor-hdl
+        run: make synth
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tangnano20k-hello
+          path: |
+            taylor-hdl/build/synth/taylor_soc.fs
+            taylor-hdl/build/synth/utilization.txt
+            taylor-hdl/build/synth/nextpnr.log
+
+  spice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice and matplotlib
+        run: |
+          sudo apt-get update && sudo apt-get install -y ngspice
+          python -m pip install matplotlib numpy
+      - name: CNTFET gate study
+        run: make spice PYTHON=python
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spice-results
+          path: spice/results

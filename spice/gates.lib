@@ -1,0 +1,128 @@
+.param nlow = 19
+.param nhigh = 10
+.param ndiode = 10
+.param tmid = 3
+
+.subckt pti in out vdd
+xp out in vdd pcnt n={nlow}
+xn out in 0 ncnt n={nhigh}
+.ends
+
+.subckt nti in out vdd
+xp out in vdd pcnt n={nhigh}
+xn out in 0 ncnt n={nlow}
+.ends
+
+.subckt sti in out vdd
+xp1 out in vdd pcnt n={nhigh}
+xn1 out in 0 ncnt n={nhigh}
+xp2 m1 in vdd pcnt n={nlow}
+xd1 out m1 m1 ncnt n={ndiode} tubes={tmid}
+xd2 m2 m2 out pcnt n={ndiode} tubes={tmid}
+xn2 m2 in 0 ncnt n={nlow}
+.ends
+
+.subckt tnand a b out vdd
+xp1a out a vdd pcnt n={nhigh}
+xp1b out b vdd pcnt n={nhigh}
+xn1a out a s1 ncnt n={nhigh}
+xn1b s1 b 0 ncnt n={nhigh}
+xp2a m1 a vdd pcnt n={nlow}
+xp2b m1 b vdd pcnt n={nlow}
+xd1 out m1 m1 ncnt n={ndiode} tubes={tmid}
+xd2 m2 m2 out pcnt n={ndiode} tubes={tmid}
+xn2a m2 a s2 ncnt n={nlow}
+xn2b s2 b 0 ncnt n={nlow}
+.ends
+
+.subckt tnor a b out vdd
+xp1a s1 a vdd pcnt n={nhigh}
+xp1b out b s1 pcnt n={nhigh}
+xn1a out a 0 ncnt n={nhigh}
+xn1b out b 0 ncnt n={nhigh}
+xp2a s2 a vdd pcnt n={nlow}
+xp2b m1 b s2 pcnt n={nlow}
+xd1 out m1 m1 ncnt n={ndiode} tubes={tmid}
+xd2 m2 m2 out pcnt n={ndiode} tubes={tmid}
+xn2a m2 a 0 ncnt n={nlow}
+xn2b m2 b 0 ncnt n={nlow}
+.ends
+
+.subckt tmin a b out vdd
+xg a b nm vdd tnand
+xi nm out vdd sti
+.ends
+
+.subckt tmax a b out vdd
+xg a b nm vdd tnor
+xi nm out vdd sti
+.ends
+
+.subckt binv in out vdd
+xp out in vdd pcnt n={nbin}
+xn out in 0 ncnt n={nbin}
+.ends
+
+.subckt bnand a b out vdd
+xpa out a vdd pcnt n={nbin}
+xpb out b vdd pcnt n={nbin}
+xna out a s ncnt n={nbin}
+xnb s b 0 ncnt n={nbin}
+.ends
+
+.subckt bnor a b out vdd
+xpa s a vdd pcnt n={nbin}
+xpb out b s pcnt n={nbin}
+xna out a 0 ncnt n={nbin}
+xnb out b 0 ncnt n={nbin}
+.ends
+
+.subckt tgate x y en enb
+xn x en y ncnt n={nlow}
+xp x enb y pcnt n={nlow}
+.ends
+
+.subckt decode a neg negb zero zerob pos posb vdd
+xnti a neg vdd nti
+xpti a posb vdd pti
+xi1 posb pos vdd binv
+xi2 neg negb vdd binv
+xnor neg pos zero vdd bnor
+xi3 zero zerob vdd binv
+.ends
+
+.subckt tbuf in out vdd
+x1 in mid vdd sti
+x2 mid out vdd sti
+.ends
+
+.subckt thalf a b sum carry vdd vmid
+xda a an anb az azb ap apb vdd decode
+xdb b bn bnb bz bzb bp bpb vdd decode
+xdec1 vdd db bn bnb tgate
+xdec2 0 db bz bzb tgate
+xdec3 vmid db bp bpb tgate
+xinc1 vmid ib bn bnb tgate
+xinc2 vdd ib bz bzb tgate
+xinc3 0 ib bp bpb tgate
+xs1 db sr an anb tgate
+xs2 b sr az azb tgate
+xs3 ib sr ap apb tgate
+xcx1 0 cx bn bnb tgate
+xcx2 vmid cx bnb bn tgate
+xcy1 vdd cy bp bpb tgate
+xcy2 vmid cy bpb bp tgate
+xc1 cx cr an anb tgate
+xc2 vmid cr az azb tgate
+xc3 cy cr ap apb tgate
+xbs sr sum vdd tbuf
+xbc cr carry vdd tbuf
+.ends
+
+.subckt bhalf a b sum carry vdd
+xg1 a b n1 vdd bnand
+xg2 a n1 p1 vdd bnand
+xg3 b n1 p2 vdd bnand
+xg4 p1 p2 sum vdd bnand
+xg5 n1 carry vdd binv
+.ends
