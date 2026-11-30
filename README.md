@@ -60,7 +60,7 @@ gates, and for researchers who want reproducible evidence about ternary circuits
 
 ## Status
 
-v1 in development. The core passes the conformance corpus in simulation and builds a bitstream for
+v1.0.0 released. The core passes the conformance corpus in simulation and builds a bitstream for
 the Tang Nano 20K. It has not yet run on a physical board.
 
 ## Working on it
