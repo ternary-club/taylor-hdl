@@ -26,8 +26,8 @@ Coverage boundary:
 - **Differential check.** `tests/differential.py` adds a check that is evidence, not contract. It
   compares the complete final state and event stream with native TAYLOR, on the corpus, on three
   BADTRIT programs and on random programs.
-  - The random programs cover every data-processing, memory and stack instruction at every view.
-  - Branches and calls are covered by the corpus only.
+  - The random programs cover every data-processing, memory and stack instruction at every view, plus
+    forward branches (`BRT` after `CMP`, `JMP`, `BR3`), `JSR` and `RET`, and host calls other than files.
 - **Not covered.** File services, and memories larger than the testbench RAM (29,000 trytes).
 
 ## Layout
@@ -48,8 +48,8 @@ Coverage boundary:
   - It denies `READ_INT` and the file services with `-2`, and answers unknown services with `-3`.
 - `sim/main.cpp`: the testbench CLI, `build/taylor-hdl run PROGRAM.ter [--memory N] [--budget N]
   [--events FILE] [--dump FILE] [--input-values V,...]`.
-  - Its output matches `taylor run`, and it links TAYLOR's shared core for `.ter` decoding and
-    rendering.
+  - Its output matches `taylor run`. It links TAYLOR's shared core for `.ter` decoding and serves each
+    host call through the core's `tc_host_call`, so validation, wrapping and rendering are the core's.
   - Without `--input-values`, reads see end of input.
 - `sim/soc_main.cpp`: SoC testbench with a UART model.
 - `tools/ter2mem.c`: `.ter` to a `$readmemh` image, printing the entry and stack limit parameters.

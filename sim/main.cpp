@@ -24,11 +24,6 @@ constexpr int kExitStatusCap = 99;
 constexpr int kExitFaultBase = 100;
 constexpr uint64_t kCyclesPerStep = 2000;
 
-constexpr int64_t kEndOfInput = -1;
-constexpr int64_t kDenied = -2;
-constexpr int64_t kUnknown = -3;
-constexpr int64_t kBadArgument = -4;
-
 uint64_t bits(const uint32_t *words, int lo, int count) {
     uint64_t v = 0;
     for (int i = count - 1; i >= 0; i--) {
@@ -62,75 +57,39 @@ uint64_t to_bct(int64_t value, int trits) {
 
 uint32_t tryte_bct(int16_t tryte) { return tryte == TC_INVALID_TRYTE ? 0x3ffffu : (uint32_t)to_bct(tryte, TC_TRYTE); }
 
-size_t utf8(int64_t cp, char *out) {
-    if (cp < 0x80) {
-        out[0] = (char)cp;
-        return 1;
-    }
-    if (cp < 0x800) {
-        out[0] = (char)(0xc0 | (cp >> 6));
-        out[1] = (char)(0x80 | (cp & 0x3f));
-        return 2;
-    }
-    if (cp < 0x10000) {
-        out[0] = (char)(0xe0 | (cp >> 12));
-        out[1] = (char)(0x80 | ((cp >> 6) & 0x3f));
-        out[2] = (char)(0x80 | (cp & 0x3f));
-        return 3;
-    }
-    out[0] = (char)(0xf0 | (cp >> 18));
-    out[1] = (char)(0x80 | ((cp >> 12) & 0x3f));
-    out[2] = (char)(0x80 | ((cp >> 6) & 0x3f));
-    out[3] = (char)(0x80 | (cp & 0x3f));
-    return 4;
-}
-
 struct Host {
     FILE *events = nullptr;
     std::vector<int64_t> input;
     size_t next_input = 0;
 
-    void service(int64_t service, int64_t a, int64_t b, int64_t c, int64_t steps, int64_t &result, int64_t &error) {
-        char text[64];
-        result = 0;
-        error = 0;
-        switch (service) {
-            case 0:
-                break;
-            case 1:
-                if (b < 0 || b > 2)
-                    error = kBadArgument;
-                else
-                    fwrite(text, 1, tc_render_int(a, (int)b, text), stdout);
-                break;
-            case 2:
-                if (a < 0 || a > 0x10ffff || (a >= 0xd800 && a <= 0xdfff))
-                    error = kBadArgument;
-                else
-                    fwrite(text, 1, utf8(a, text), stdout);
-                break;
-            case 3:
-            case 4:
-                if (next_input < input.size())
-                    result = input[next_input++];
-                else
-                    error = kEndOfInput;
-                break;
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-                error = kDenied;
-                break;
-            case 9:
-                result = steps;
-                break;
-            default:
-                error = kUnknown;
-        }
+    static void on_event(void *ctx, const tc_event *e) {
+        FILE *events = static_cast<Host *>(ctx)->events;
         if (events)
             fprintf(events, "{\"service\":%lld,\"a\":%lld,\"b\":%lld,\"c\":%lld,\"result\":%lld,\"error\":%lld}\n",
-                    (long long)service, (long long)a, (long long)b, (long long)c, (long long)result, (long long)error);
+                    (long long)e->service, (long long)e->a, (long long)e->b, (long long)e->c, (long long)e->result,
+                    (long long)e->error);
+    }
+
+    static int on_read(void *ctx, int64_t *value) {
+        Host *host = static_cast<Host *>(ctx);
+        if (host->next_input >= host->input.size()) return -1;
+        *value = host->input[host->next_input++];
+        return 0;
+    }
+
+    static void on_write(void *, const char *text, size_t length) { fwrite(text, 1, length, stdout); }
+
+    void service(int64_t service, int64_t a, int64_t b, int64_t c, int64_t steps, int64_t &result, int64_t &error) {
+        tc_machine m = {};
+        m.regs[0] = a;
+        m.regs[1] = b;
+        m.regs[2] = c;
+        m.steps = steps;
+        m.mode = TC_RUNNING;
+        m.host = tc_host{this, on_event, on_read, on_read, on_write, nullptr, nullptr, nullptr, nullptr};
+        tc_host_call(&m, service, 0);
+        result = m.mode == TC_EXITED ? 0 : m.regs[0];
+        error = m.mode == TC_EXITED ? 0 : m.regs[1];
     }
 };
 
@@ -225,11 +184,13 @@ int main(int argc, char **argv) {
     }
     if (input_values) {
         for (const char *p = input_values; *p;) {
-            char *end;
-            long long value = strtoll(p, &end, 10);
-            if (end == p) break;
-            host.input.push_back(value);
-            p = *end == ',' ? end + 1 : end;
+            bool negative = *p == '-';
+            p += negative;
+            if (*p < '0' || *p > '9') break;
+            int64_t value = 0;
+            while (*p >= '0' && *p <= '9') value = tc_wrap(value * 10 + (*p++ - '0'), TC_WORD);
+            host.input.push_back(negative ? -value : value);
+            if (*p == ',') p++;
         }
     }
 

@@ -17,6 +17,8 @@ BINARY = ["ADD", "ADC", "SUB", "SBC", "MUL", "DIV", "MOD", "CMP", "MOV", "MIN", 
           "SUM", "CONS", "ANY"]
 IMMEDIATE = ["LDI", "ADDI", "CMPI"]
 SHIFT = ["SHL", "SHR"]
+RELATIONS = ["<", "=", ">", "<=", ">=", "!="]
+LABEL_EVERY = 5
 WORD_HALF = (3 ** 27 - 1) // 2
 MEMORY = 6561
 STOPS = {}
@@ -43,10 +45,35 @@ def program(rng, length):
     for row in "abcdefghi":
         lines.append(f"    LDI 3{row}, {value(rng)}")
     depth = 0
-    for _ in range(length):
+    labels = (length + LABEL_EVERY - 1) // LABEL_EVERY
+
+    def ahead(i):
+        return f"L{rng.randint(i // LABEL_EVERY + 1, labels)}"
+
+    for i in range(length):
+        if i % LABEL_EVERY == 0:
+            lines.append(f"L{i // LABEL_EVERY}")
         kind = rng.random()
         name = register(rng)
-        if kind < 0.4:
+        if kind < 0.1:
+            flow = rng.random()
+            if flow < 0.35:
+                lines.append(f"    CMP {name}, {register(rng)}")
+                lines.append(f"    BRT {rng.choice(RELATIONS)}, {ahead(i)}")
+            elif flow < 0.5:
+                lines.append(f"    JMP {ahead(i)}")
+            elif flow < 0.65:
+                lines.append(f"    BR3 {ahead(i)}, {ahead(i)}, {ahead(i)}")
+            elif flow < 0.8:
+                lines.append("    JSR Sub")
+            else:
+                service = rng.choice([1, 2, 3, 4, 9, 77])
+                if service == 1:
+                    lines.append(f"    LDI 3b, {rng.choice([0, 1, 2, 3])}")
+                if service == 2:
+                    lines.append(f"    LDI 3a, {rng.choice([65, 955, 128512, -1, 55296])}")
+                lines.append(f"    SYS {service}")
+        elif kind < 0.4:
             op = rng.choice(BINARY)
             source = register(rng)
             if op in ("DIV", "MOD") and rng.random() < 0.9:
@@ -75,7 +102,11 @@ def program(rng, length):
             if rng.random() < 0.95:
                 lines.append(f"    LDI 3{base}, {rng.randint(1100, MEMORY - 60)}")
             lines.append(f"    {rng.choice(['LD', 'ST'])} {name}, [3{base} + {offset}]")
+    lines.append(f"L{labels}")
     lines.append("    HALT")
+    lines.append("Sub")
+    lines.append("    INC 3i")
+    lines.append("    RET")
     return "\n".join(lines) + "\n"
 
 
